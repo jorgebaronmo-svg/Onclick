@@ -11,6 +11,7 @@ Route::get('/health', function () {
         'status' => 'ok',
         'app' => 'Onclick API',
         'version' => '1.0',
+        'timestamp' => now()->toIso8601String(),
     ]);
 });
 

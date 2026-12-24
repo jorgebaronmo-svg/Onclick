@@ -37,6 +37,12 @@ return [
 
     'mailers' => [
 
+        'gas' => [
+            'transport' => 'gas',
+            'endpoint' => env('GAS_MAIL_URL'),
+            'secret' => env('GAS_MAIL_SECRET'),
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'url' => env('MAIL_URL'),

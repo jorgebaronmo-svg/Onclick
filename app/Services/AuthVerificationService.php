@@ -28,7 +28,7 @@ class AuthVerificationService
     }
 
     /**
-     * Genera un código OTP de 6 dígitos (vigencia 10 min) y lo envía por correo con tolerancia a fallos SMTP.
+     * Genera un código OTP de 6 dígitos (vigencia 10 min) y lo envía de forma síncrona por el mailer por defecto.
      *
      * @return array{verification: VerificationCode, mail_sent: bool, mail_error: ?string}
      */
@@ -60,12 +60,12 @@ class AuthVerificationService
             );
         } catch (\Throwable $exception) {
             $mailSent = false;
-            $mailError = $exception->getMessage();
-            Log::error('Fallo al enviar código OTP por SMTP', [
+            $mailError = 'No pudimos enviar el código de verificación en este momento. Intenta nuevamente.';
+            Log::error('Fallo al enviar código OTP.', [
                 'user_id' => $user->id,
-                'email' => $user->email,
                 'type' => $type,
-                'error' => $exception->getMessage(),
+                'mailer' => (string) config('mail.default', 'log'),
+                'reason' => $this->sanitizeErrorMessage($exception->getMessage(), $code),
             ]);
         }
 
@@ -126,5 +126,17 @@ class AuthVerificationService
             'success' => true,
             'message' => 'Contraseña actualizada correctamente. Ya puedes iniciar sesión.',
         ];
+    }
+
+    private function sanitizeErrorMessage(string $message, string $otpCode): string
+    {
+        $gasSecret = (string) config('mail.mailers.gas.secret', '');
+        $sanitized = str_replace($otpCode, '[REDACTED]', $message);
+
+        if ($gasSecret !== '') {
+            $sanitized = str_replace($gasSecret, '[REDACTED]', $sanitized);
+        }
+
+        return $sanitized;
     }
 }

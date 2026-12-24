@@ -57,7 +57,7 @@ class AuthenticatedSessionController extends Controller
         $flashKey = $dispatch['mail_sent'] ? 'status' : 'warning';
         $flashMsg = $dispatch['mail_sent']
             ? 'Enviamos un código de verificación de 6 dígitos a tu correo.'
-            : 'No pudimos confirmar el envío SMTP del código; revisa los logs o intenta reenviarlo.';
+            : 'No pudimos confirmar el envío del código a tu correo; intenta reenviarlo en unos momentos.';
 
         return redirect()->route('verify-code.form')->with($flashKey, $flashMsg);
     }
@@ -150,7 +150,7 @@ class AuthenticatedSessionController extends Controller
 
         return $dispatch['mail_sent']
             ? back()->with('status', 'Se envió un nuevo código de 6 dígitos a tu correo.')
-            : back()->with('warning', 'No se pudo enviar el correo en este momento. Revisa tu configuración SMTP.');
+            : back()->with('warning', 'No se pudo enviar el correo en este momento. Intenta nuevamente más tarde.');
     }
 
     public function destroy(Request $request): RedirectResponse

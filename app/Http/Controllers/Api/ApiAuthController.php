@@ -85,7 +85,7 @@ class ApiAuthController extends Controller
             'requires_2fa' => true,
             'message' => $dispatch['mail_sent']
                 ? 'Código de verificación de 6 dígitos enviado al correo electrónico.'
-                : 'Código generado; verifica el servidor SMTP si no recibes el correo.',
+                : 'No pudimos confirmar el envío del código por correo en este momento; intenta reenviarlo.',
             'mail_sent' => $dispatch['mail_sent'],
             'email' => $user->email,
             'expires_in_minutes' => AuthVerificationService::CODE_TTL_MINUTES,
