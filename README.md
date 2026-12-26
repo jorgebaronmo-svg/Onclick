@@ -11,7 +11,6 @@ Proyecto académico multiplataforma desarrollado para la asignatura **Calidad de
 | **Jorge Luis Barón Moreno** | Desarrollador Frontend / UI/UX, Integración Web/API, Despliegue Render/Aiven y App Android (`mobile/`) | `@jorgebaronmo-svg` |
 | **Yesid Arroyo Sanchez** | Líder Técnico y Desarrollador Backend | `@ayesid` |
 | **Kevin Albeiro Díaz Altamar** | Analista Funcional y Documentador Técnico | `[COMPLETAR]` |
-| **Andrés Felipe Quevedo Castañeda** | Aseguramiento de Calidad (QA) y Tester | `[COMPLETAR]` |
 | **Nelson Alba** *(commits históricos)* / Encargado de Escritorio (`desktop/`) | Colaborador / Módulo Desktop (*en integración*) | `[COMPLETAR]` |
 
 ---
