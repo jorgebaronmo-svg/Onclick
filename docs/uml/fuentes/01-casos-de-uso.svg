@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="820" viewBox="0 0 1360 820">
+  <rect width="1360" height="820" fill="#ffffff"/>
+  
+  <rect x="0" y="0" width="1360" height="74" fill="#3b5d50"/>
+  <rect x="0" y="70" width="1360" height="4" fill="#f9bf29"/>
+  <text x="32" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">UML 01 — Diagrama de Casos de Uso</text>
+  <text x="32" y="56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#dce8e3">Actores y funcionalidades reales implementadas en Web (Laravel/Blade) y Móvil (Kotlin/Compose)</text>
+  <text x="1328" y="44" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#f9bf29">ONCLICK · v1.0</text>
+
+  <!-- Límite del sistema -->
+  <rect x="260" y="102" width="820" height="660" rx="14" fill="#f7faf8" stroke="#3b5d50" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="670" y="128" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#284037">Sistema Onclick (Backend Laravel + API REST + Web + APK)</text>
+
+  <!-- Conexiones Usuario -> Casos -->
+  <g stroke="#6c7d76" stroke-width="1.4" fill="none">
+    <line x1="130" y1="255" x2="345" y2="185"/>
+    <line x1="130" y1="265" x2="345" y2="255"/>
+    <line x1="130" y1="275" x2="345" y2="325"/>
+    <line x1="130" y1="285" x2="345" y2="395"/>
+    <line x1="130" y1="295" x2="345" y2="465"/>
+    <line x1="130" y1="305" x2="345" y2="535"/>
+    <line x1="130" y1="315" x2="345" y2="605"/>
+  </g>
+
+  <!-- Conexiones Admin -> Casos -->
+  <g stroke="#9a5b00" stroke-width="1.4" fill="none">
+    <line x1="130" y1="590" x2="735" y2="465"/>
+    <line x1="130" y1="600" x2="735" y2="540"/>
+    <line x1="130" y1="610" x2="735" y2="615"/>
+    <line x1="130" y1="620" x2="735" y2="690"/>
+    <line x1="130" y1="580" x2="345" y2="265"/>
+  </g>
+
+  <!-- Include / Extend hacia 2FA y Mailer GAS -->
+  <g stroke="#1c4e80" stroke-width="1.5" stroke-dasharray="5,3" fill="none">
+    <line x1="595" y1="255" x2="725" y2="255"/>
+    <line x1="595" y1="325" x2="725" y2="325"/>
+    <line x1="970" y1="255" x2="1175" y2="310"/>
+    <line x1="970" y1="325" x2="1175" y2="320"/>
+    <line x1="970" y1="185" x2="1175" y2="300"/>
+  </g>
+  <text x="660" y="248" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#1c4e80">&lt;&lt;include&gt;&gt;</text>
+  <text x="660" y="318" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" fill="#1c4e80">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Actores -->
+  
+  <g>
+    <circle cx="100" cy="230" r="14" fill="#e8f0ec" stroke="#3b5d50" stroke-width="2.2"/>
+    <line x1="100" y1="244" x2="100" y2="276" stroke="#3b5d50" stroke-width="2.2"/>
+    <line x1="80" y1="256" x2="120" y2="256" stroke="#3b5d50" stroke-width="2.2"/>
+    <line x1="100" y1="276" x2="84" y2="298" stroke="#3b5d50" stroke-width="2.2"/>
+    <line x1="100" y1="276" x2="116" y2="298" stroke="#3b5d50" stroke-width="2.2"/>
+    <text x="100" y="318" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2925">Usuario / Cliente</text>
+  </g>
+  
+  <g>
+    <circle cx="100" cy="560" r="14" fill="#e8f0ec" stroke="#9a5b00" stroke-width="2.2"/>
+    <line x1="100" y1="574" x2="100" y2="606" stroke="#9a5b00" stroke-width="2.2"/>
+    <line x1="80" y1="586" x2="120" y2="586" stroke="#9a5b00" stroke-width="2.2"/>
+    <line x1="100" y1="606" x2="84" y2="628" stroke="#9a5b00" stroke-width="2.2"/>
+    <line x1="100" y1="606" x2="116" y2="628" stroke="#9a5b00" stroke-width="2.2"/>
+    <text x="100" y="648" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2925">Administrador</text>
+  </g>
+  <g>
+    <rect x="1155" y="275" width="160" height="80" rx="10" fill="#e8f1fb" stroke="#1c4e80" stroke-width="2"/>
+    <text x="1235" y="305" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#1c4e80">&lt;&lt;sistema externo&gt;&gt;</text>
+    <text x="1235" y="325" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f2925">Google Apps Script</text>
+    <text x="1235" y="342" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Mailer GAS (HTTPS 443)</text>
+  </g>
+
+  <!-- Casos de Uso Cliente -->
+  
+  <g>
+    <ellipse cx="470" cy="185" rx="130" ry="27" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="185" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Registrar usuario</tspan><tspan x="470" dy="15">(2° nombre/apellido opc.)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="470" cy="255" rx="125" ry="25" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="255" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Iniciar sesión</tspan><tspan x="470" dy="15">(Web / API Sanctum)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="470" cy="325" rx="125" ry="25" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="325" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Recuperar contraseña</tspan><tspan x="470" dy="15">por código OTP</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="470" cy="395" rx="125" ry="25" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="395" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Explorar sedes y canchas</tspan><tspan x="470" dy="15">por municipio</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="470" cy="465" rx="125" ry="25" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="465" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Consultar disponibilidad</tspan><tspan x="470" dy="15">por hora exacta (HH:00)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="470" cy="535" rx="125" ry="25" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="535" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Crear reserva y simular</tspan><tspan x="470" dy="15">pago (comprobante)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="470" cy="605" rx="125" ry="25" fill="#ffffff" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="470" y="605" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="470" dy="-4">Listar y cancelar</tspan><tspan x="470" dy="15">mis reservas</tspan></text>
+  </g>
+
+  <!-- Casos de Uso 2FA -->
+  
+  <g>
+    <ellipse cx="845" cy="185" rx="125" ry="25" fill="#e8f1fb" stroke="#1c4e80" stroke-width="1.8"/>
+    <text x="845" y="185" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">Reenviar código OTP</tspan><tspan x="845" dy="15">(cooldown 60 s)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="845" cy="255" rx="125" ry="27" fill="#e8f1fb" stroke="#1c4e80" stroke-width="1.8"/>
+    <text x="845" y="255" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">Verificar código 2FA</tspan><tspan x="845" dy="15">(6 dígitos · 10 min)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="845" cy="325" rx="125" ry="25" fill="#e8f1fb" stroke="#1c4e80" stroke-width="1.8"/>
+    <text x="845" y="325" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">Enviar correo OTP</tspan><tspan x="845" dy="15">(validando JSON ok:true)</tspan></text>
+  </g>
+
+  <!-- Casos de Uso Admin -->
+  
+  <g>
+    <ellipse cx="845" cy="465" rx="135" ry="27" fill="#fff7df" stroke="#9a5b00" stroke-width="1.8"/>
+    <text x="845" y="465" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">Ver Dashboard estadístico</tspan><tspan x="845" dy="15">(KPIs + 3 gráficos)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="845" cy="540" rx="135" ry="27" fill="#fff7df" stroke="#9a5b00" stroke-width="1.8"/>
+    <text x="845" y="540" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">CRUD Sedes deportivas</tspan><tspan x="845" dy="15">(desactivación segura)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="845" cy="615" rx="135" ry="27" fill="#fff7df" stroke="#9a5b00" stroke-width="1.8"/>
+    <text x="845" y="615" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">CRUD Canchas</tspan><tspan x="845" dy="15">(mantenimiento / borrado)</tspan></text>
+  </g>
+  
+  <g>
+    <ellipse cx="845" cy="690" rx="135" ry="25" fill="#fff7df" stroke="#9a5b00" stroke-width="1.8"/>
+    <text x="845" y="690" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2925"><tspan x="845" dy="-4">Gestionar usuarios, roles</tspan><tspan x="845" dy="15">y estados de pago</tspan></text>
+  </g>
+
+  <!-- Nota Desktop -->
+  <rect x="295" y="690" width="350" height="46" rx="8" fill="#ffffff" stroke="#b8c7c0" stroke-dasharray="4,3"/>
+  <text x="470" y="710" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5c6b65">Cliente de Escritorio (desktop/)</text>
+  <text x="470" y="726" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Pendiente de integración sobre la misma API REST</text>
+
+  
+  <line x1="24" y1="788" x2="1336" y2="788" stroke="#dce4e0" stroke-width="1"/>
+  <text x="28" y="807" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Onclick · docs/uml/01-casos-de-uso.png · Seguridad: throttle en auth/OTP y middleware role:Administrador</text>
+  <text x="1332" y="807" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Autores: Jorge Luis Barón · Yesid Arroyo · Kevin Albeiro Díaz</text>
+</svg>
