@@ -47,7 +47,7 @@
                                     </button>
                                 </form>
 
-                                <form action="{{ route('centroDeportivo.destroy', $centroDeportivo->id) }}" method="POST" onsubmit="return confirm('¿Deseas eliminar o desactivar esta sede?');">
+                                <form action="{{ route('centroDeportivo.destroy', $centroDeportivo->id) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar la sede {{ addslashes($centroDeportivo->nombre) }}? Si tiene canchas asociadas se desactivará para conservar el historial.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>

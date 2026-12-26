@@ -54,7 +54,7 @@
                                     </button>
                                 </form>
 
-                                <form action="{{ route('canchas.destroy', $cancha->id) }}" method="POST" onsubmit="return confirm('¿Deseas eliminar o desactivar esta cancha?');">
+                                <form action="{{ route('canchas.destroy', $cancha->id) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar la cancha {{ addslashes($cancha->nombre) }}? Si tiene reservas asociadas se desactivará para conservar el historial y los pagos.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>

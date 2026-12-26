@@ -9,6 +9,7 @@ use App\Models\Pago;
 use App\Models\Reserva;
 use App\Models\TipoPersona;
 use App\Models\User;
+use App\Services\DashboardStatsService;
 use App\Services\ReservaService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,32 +20,22 @@ use Illuminate\View\View;
 class AdminDashboardController extends Controller
 {
     public function __construct(
-        private readonly ReservaService $reservaService
+        private readonly ReservaService $reservaService,
+        private readonly DashboardStatsService $dashboardStatsService
     ) {
     }
 
     public function index(): View
     {
-        $metrics = [
-            'sedes_activas' => CentroDeportivo::where('activo', true)->count(),
-            'canchas_activas' => Cancha::where('activo', true)->count(),
-            'reservas_hoy' => Reserva::whereDate('fecha_reserva', today())
-                ->where('estado', '!=', Reserva::ESTADO_CANCELADA)
-                ->count(),
-            'ingresos_mes' => (float) Pago::where('estado', Pago::ESTADO_PAGADO)
-                ->whereMonth('fecha_pago', now()->month)
-                ->whereYear('fecha_pago', now()->year)
-                ->sum('monto'),
-            'pagos_pendientes' => Pago::where('estado', Pago::ESTADO_PENDIENTE)->count(),
-            'usuarios_total' => User::count(),
-        ];
+        $stats = $this->dashboardStatsService->getStats();
+        $metrics = $stats['kpis'];
 
         $recentReservas = Reserva::with(['cancha.centroDeportivo', 'pago', 'factura'])
             ->latest('id')
             ->limit(8)
             ->get();
 
-        return view('admin.SuperAdmin.dashboard', compact('metrics', 'recentReservas'));
+        return view('admin.SuperAdmin.dashboard', compact('metrics', 'stats', 'recentReservas'));
     }
 
     public function reservas(Request $request): View

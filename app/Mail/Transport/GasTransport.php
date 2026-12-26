@@ -97,14 +97,22 @@ class GasTransport extends AbstractTransport
         }
 
         if (! $response->successful()) {
+            $contentType = trim((string) $response->header('Content-Type'));
+            $suffix = $contentType !== '' ? " (Content-Type: {$contentType})" : '';
             throw new TransportException(
-                sprintf('Google Apps Script respondió con estado HTTP %d.', $response->status())
+                sprintf('Google Apps Script respondió con estado HTTP %d%s.', $response->status(), $suffix)
             );
         }
 
         $decoded = json_decode($response->body(), true);
         if (json_last_error() !== JSON_ERROR_NONE || ! is_array($decoded)) {
-            throw new TransportException('La respuesta de Google Apps Script no es un JSON válido.');
+            $contentType = trim((string) $response->header('Content-Type'));
+            $hint = str_contains(strtolower($contentType), 'html')
+                ? ' (se recibió HTML; revisa permisos públicos de la Web App o sesión de Google)'
+                : ($contentType !== '' ? " (Content-Type: {$contentType})" : '');
+            throw new TransportException(
+                'La respuesta de Google Apps Script no es un JSON válido'.$hint.'.'
+            );
         }
 
         if (($decoded['ok'] ?? null) !== true) {
@@ -126,7 +134,7 @@ class GasTransport extends AbstractTransport
         }
 
         $emails = array_map(
-            static fn (Address $address): string => trim($address->getAddress()),
+            static fn (Address $address): string => strtolower(trim($address->getAddress())),
             $addresses
         );
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CentroDeportivo;
 use App\Models\Municipio;
+use App\Services\CatalogManagementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -11,6 +12,10 @@ use Illuminate\View\View;
 
 class CentroDeportivoController extends Controller
 {
+    public function __construct(
+        private readonly CatalogManagementService $catalogManagementService
+    ) {
+    }
     public function listaCentrosDeportivosWelcome(Request $request): View
     {
         $centrosDeportivos = $this->filterPublicSedes($request);
@@ -151,20 +156,13 @@ class CentroDeportivoController extends Controller
     public function destroy(string $id): RedirectResponse
     {
         $centroDeportivo = CentroDeportivo::findOrFail($id);
+        $result = $this->catalogManagementService->removeCentro($centroDeportivo);
 
-        if ($centroDeportivo->canchas()->exists()) {
-            $centroDeportivo->forceFill(['activo' => false])->save();
-
-            return redirect()
-                ->route('centroDeportivo.listar')
-                ->with('success', 'La sede tiene canchas asociadas, por lo que fue desactivada para conservar la integridad de los datos.');
-        }
-
-        $centroDeportivo->delete();
+        $flashKey = $result['action'] === 'deleted' ? 'success' : 'warning';
 
         return redirect()
             ->route('centroDeportivo.listar')
-            ->with('success', 'Centro deportivo eliminado con éxito.');
+            ->with($flashKey, $result['message']);
     }
 
     private function filterPublicSedes(Request $request)

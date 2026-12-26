@@ -143,6 +143,17 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('login');
         }
 
+        $cooldown = $this->authVerificationService->getRemainingResendCooldownSeconds(
+            $user,
+            VerificationCode::TYPE_LOGIN_2FA
+        );
+        if ($cooldown > 0) {
+            return back()->with(
+                'warning',
+                "Espera {$cooldown} segundos antes de solicitar otro código para no invalidar el anterior."
+            );
+        }
+
         $dispatch = $this->authVerificationService->generateAndSendCode(
             $user,
             VerificationCode::TYPE_LOGIN_2FA
@@ -150,7 +161,7 @@ class AuthenticatedSessionController extends Controller
 
         return $dispatch['mail_sent']
             ? back()->with('status', 'Se envió un nuevo código de 6 dígitos a tu correo.')
-            : back()->with('warning', 'No se pudo enviar el correo en este momento. Intenta nuevamente más tarde.');
+            : back()->with('warning', 'No pudimos confirmar el envío del nuevo código en este momento. Revisa si ya recibiste el anterior o intenta más tarde.');
     }
 
     public function destroy(Request $request): RedirectResponse

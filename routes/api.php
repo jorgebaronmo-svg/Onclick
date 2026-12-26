@@ -16,11 +16,13 @@ Route::get('/health', function () {
 });
 
 // Endpoints públicos
-Route::post('/register', [ApiAuthController::class, 'register']);
-Route::post('/login', [ApiAuthController::class, 'login']);
-Route::post('/verify-2fa', [ApiAuthController::class, 'verify2fa']);
-Route::post('/forgot-password', [ApiAuthController::class, 'forgotPassword']);
-Route::post('/reset-password-code', [ApiAuthController::class, 'resetPasswordCode']);
+Route::get('/municipios', [ApiCatalogController::class, 'municipios']);
+Route::post('/register', [ApiAuthController::class, 'register'])->middleware('throttle:10,1');
+Route::post('/login', [ApiAuthController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/verify-2fa', [ApiAuthController::class, 'verify2fa'])->middleware('throttle:10,1');
+Route::post('/verify-2fa/resend', [ApiAuthController::class, 'resend2fa'])->middleware('throttle:3,1');
+Route::post('/forgot-password', [ApiAuthController::class, 'forgotPassword'])->middleware('throttle:6,1');
+Route::post('/reset-password-code', [ApiAuthController::class, 'resetPasswordCode'])->middleware('throttle:10,1');
 
 // Endpoints protegidos (Usuario y Administrador)
 Route::middleware('auth:sanctum')->group(function () {
@@ -41,11 +43,17 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::middleware(['auth:sanctum', 'role:Administrador'])
     ->prefix('admin')
     ->group(function () {
+        Route::get('/dashboard/stats', [ApiAdminController::class, 'dashboardStats']);
+
         Route::post('/centros-deportivos', [ApiAdminController::class, 'storeCentro']);
         Route::put('/centros-deportivos/{id}', [ApiAdminController::class, 'updateCentro']);
+        Route::patch('/centros-deportivos/{id}/estado', [ApiAdminController::class, 'toggleCentroEstado']);
+        Route::delete('/centros-deportivos/{id}', [ApiAdminController::class, 'destroyCentro']);
 
         Route::post('/canchas', [ApiAdminController::class, 'storeCancha']);
         Route::put('/canchas/{id}', [ApiAdminController::class, 'updateCancha']);
+        Route::patch('/canchas/{id}/estado', [ApiAdminController::class, 'toggleCanchaEstado']);
+        Route::delete('/canchas/{id}', [ApiAdminController::class, 'destroyCancha']);
 
         Route::get('/usuarios', [ApiAdminController::class, 'usuarios']);
         Route::patch('/usuarios/{id}/rol', [ApiAdminController::class, 'updateUsuarioRol']);

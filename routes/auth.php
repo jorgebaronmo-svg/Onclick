@@ -19,27 +19,32 @@ Route::middleware('guest')->group(function () {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:10,1');
 
     Route::get('verify-code', [AuthenticatedSessionController::class, 'showVerifyCode'])
         ->name('verify-code.form');
 
     Route::post('verify-code', [AuthenticatedSessionController::class, 'verifyCode'])
+        ->middleware('throttle:10,1')
         ->name('verify-code.submit');
 
     Route::post('verify-code/resend', [AuthenticatedSessionController::class, 'resendCode'])
+        ->middleware('throttle:3,1')
         ->name('verify-code.resend');
 
     Route::get('forgot-password', [PasswordResetCodeController::class, 'requestForm'])
         ->name('password.request');
 
     Route::post('forgot-password', [PasswordResetCodeController::class, 'sendCode'])
+        ->middleware('throttle:6,1')
         ->name('password.email');
 
     Route::get('reset-password-code', [PasswordResetCodeController::class, 'resetForm'])
         ->name('password.code.form');
 
     Route::post('reset-password-code', [PasswordResetCodeController::class, 'resetPassword'])
+        ->middleware('throttle:10,1')
         ->name('password.code.update');
 });
 
