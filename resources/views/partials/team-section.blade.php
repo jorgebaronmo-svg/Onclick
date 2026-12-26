@@ -69,7 +69,7 @@
 
         @foreach ($teamMembers as $member)
             <div class="modal fade" id="teamModal-{{ $member['id'] }}" tabindex="-1" aria-labelledby="teamModalLabel-{{ $member['id'] }}" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content">
                         <div class="modal-header text-white" style="background-color: #3b5d50;">
                             <h3 class="modal-title h5 mb-0" id="teamModalLabel-{{ $member['id'] }}">{{ $member['nombre'] }}</h3>

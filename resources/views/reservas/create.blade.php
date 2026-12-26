@@ -142,10 +142,9 @@
 
     <!-- Modal de Confirmación de Reserva y Simulación de Pago -->
     <div class="modal fade" id="bookingConfirmModal" tabindex="-1" aria-labelledby="bookingConfirmModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-scrollable">
-            <div class="modal-content">
-                <form action="{{ route('reservas.store') }}" method="POST" id="confirmBookingForm">
-                    @csrf
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+            <form action="{{ route('reservas.store') }}" method="POST" id="confirmBookingForm" class="modal-content">
+                @csrf
                     <input type="hidden" name="cancha_id" id="modal_cancha_id" value="{{ $cancha->id }}">
                     <input type="hidden" name="fecha" id="modal_fecha" value="{{ $fechaSeleccionada }}">
                     <input type="hidden" name="hora_inicio" id="modal_hora_inicio" value="">
@@ -253,8 +252,7 @@
                             Simular Pago y Confirmar Reserva
                         </button>
                     </div>
-                </form>
-            </div>
+            </form>
         </div>
     </div>
 
