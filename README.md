@@ -8,11 +8,11 @@ Proyecto académico multiplataforma desarrollado para la asignatura **Calidad de
 
 | Integrante | Rol / Responsabilidad | Usuario GitHub |
 |---|---|---|
-| Jorge Barón | Líder técnico, Backend Laravel, Web, Despliegue Render/Aiven, App Android (Kotlin) | `@jorgebaronmo-svg` |
-| Nelson Alba | Seguridad y ajustes de rutas/controladores *(por confirmar rol final)* | `[COMPLETAR]` |
-| Yesid Arroyo | Backend / Controladores *(por confirmar rol final)* | `[COMPLETAR]` |
-| `[COMPLETAR]` | Aplicación de Escritorio (`desktop/`) — *en integración* | `[COMPLETAR]` |
-| `[COMPLETAR]` | Documentación IEEE / Pruebas / Calidad *(si aplica)* | `[COMPLETAR]` |
+| **Jorge Luis Barón Moreno** | Desarrollador Frontend / UI/UX, Integración Web/API, Despliegue Render/Aiven y App Android (`mobile/`) | `@jorgebaronmo-svg` |
+| **Yesid Arroyo Sanchez** | Líder Técnico y Desarrollador Backend | `@ayesid` |
+| **Kevin Albeiro Díaz Altamar** | Analista Funcional y Documentador Técnico | `[COMPLETAR]` |
+| **Andrés Felipe Quevedo Castañeda** | Aseguramiento de Calidad (QA) y Tester | `[COMPLETAR]` |
+| **Nelson Alba** *(commits históricos)* / Encargado de Escritorio (`desktop/`) | Colaborador / Módulo Desktop (*en integración*) | `[COMPLETAR]` |
 
 ---
 

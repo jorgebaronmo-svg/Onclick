@@ -6,7 +6,7 @@ Los ejecutables e instaladores de **Onclick** se publican en **GitHub Releases**
 
 | Plataforma | Archivo | Versión | Estado | Enlace de descarga |
 |---|---|---|---|---|
-| **Android (Móvil)** | `app-release.apk` (~13,33 MB, firmada, HTTPS Render) | `v1.0.0` | Listo para publicar en Release | `[COMPLETAR: URL de GitHub Release]` |
+| **Android (Móvil)** | `app-release.apk` (~13,33 MB, firmada, HTTPS Render) | `v1.0.0` | Publicar en Release `v1.0.0` | [Release v1.0.0](https://github.com/jorgebaronmo-svg/Onclick/releases/tag/v1.0.0) |
 | **Escritorio (Windows / JVM)** | `OnclickDesktop.exe` o `OnclickDesktop.jar` | — | Pendiente de integración | `[PENDIENTE]` |
 
 ## Notas de instalación
