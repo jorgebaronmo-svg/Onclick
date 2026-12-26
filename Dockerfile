@@ -67,9 +67,9 @@ COPY docker/entrypoint.sh /usr/local/bin/render-entrypoint.sh
 # Normaliza saltos de línea CRLF->LF en caso de build desde Windows y otorga permisos
 RUN sed -i 's/\r$//' /usr/local/bin/render-entrypoint.sh \
     && chmod +x /usr/local/bin/render-entrypoint.sh \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
-    && chmod -R ug+rwx /var/www/html/storage /var/www/html/bootstrap/cache
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache public/img \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/public/img \
+    && chmod -R ug+rwx /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/public/img
 
 EXPOSE 10000
 
