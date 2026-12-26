@@ -35,6 +35,7 @@ class CodigoVerificacionMail extends Mailable
     {
         return new Content(
             view: 'emails.codigo-verificacion',
+            text: 'emails.codigo-verificacion-text',
         );
     }
 }

@@ -3,47 +3,47 @@
         @csrf
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Name -->
+            <!-- Primer nombre -->
             <div>
-                <x-input-label for="name" :value="__('nombre')" />
+                <x-input-label for="name" :value="__('Primer nombre')" />
                 <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
-                    autofocus autocomplete="name" />
+                    autofocus autocomplete="given-name" />
                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
             </div>
-            <!-- segundo nombre -->
+            <!-- Segundo nombre (opcional) -->
             <div>
-                <x-input-label for="senombre" :value="__('Segundo nombre')" />
+                <x-input-label for="senombre" :value="__('Segundo nombre (opcional)')" />
                 <x-text-input id="senombre" class="block mt-1 w-full" type="text" name="senombre" :value="old('senombre')"
-                    required autocomplete="senombre" />
+                    autocomplete="additional-name" />
                 <x-input-error :messages="$errors->get('senombre')" class="mt-2" />
             </div>
-            <!-- apellido -->
+            <!-- Primer apellido -->
             <div>
-                <x-input-label for="apellido" :value="__('apellido')" />
+                <x-input-label for="apellido" :value="__('Primer apellido')" />
                 <x-text-input id="apellido" class="block mt-1 w-full" type="text" name="apellido" :value="old('apellido')"
-                    required autocomplete="apellido" />
+                    required autocomplete="family-name" />
                 <x-input-error :messages="$errors->get('apellido')" class="mt-2" />
             </div>
-            <!-- segundo apellido -->
+            <!-- Segundo apellido (opcional) -->
             <div>
-                <x-input-label for="seapellido" :value="__('segundo apellido')" />
+                <x-input-label for="seapellido" :value="__('Segundo apellido (opcional)')" />
                 <x-text-input id="seapellido" class="block mt-1 w-full" type="text" name="seapellido" :value="old('seapellido')"
-                    required autocomplete="seapellido" />
+                    autocomplete="off" />
                 <x-input-error :messages="$errors->get('seapellido')" class="mt-2" />
             </div>
         </div>
-        <!-- telefono -->
+        <!-- Teléfono -->
         <div class="mt-4">
-            <x-input-label for="telefono" :value="__('telefono')" />
+            <x-input-label for="telefono" :value="__('Teléfono')" />
             <x-text-input id="telefono" class="block mt-1 w-full" type="text" name="telefono" :value="old('telefono')"
-                required autocomplete="telefono" />
+                required autocomplete="tel" />
             <x-input-error :messages="$errors->get('telefono')" class="mt-2" />
         </div>
-        <!-- direccion -->
+        <!-- Dirección -->
         <div class="mt-4">
-            <x-input-label for="direccion" :value="__('direccion')" />
+            <x-input-label for="direccion" :value="__('Dirección')" />
             <x-text-input id="direccion" class="block mt-1 w-full" type="text" name="direccion" :value="old('direccion')"
-                required autocomplete="direccion" />
+                required autocomplete="street-address" />
             <x-input-error :messages="$errors->get('direccion')" class="mt-2" />
         </div>
         <!-- departamento -->
@@ -79,17 +79,17 @@
             </select>
             <x-input-error :messages="$errors->get('municipio_id')" class="mt-2" />
         </div>
-        <!-- Email Address -->
+        <!-- Correo electrónico -->
         <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
+            <x-input-label for="email" :value="__('Correo electrónico')" />
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')"
                 required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
+        <!-- Contraseña -->
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+            <x-input-label for="password" :value="__('Contraseña')" />
 
             <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required
                 autocomplete="new-password" />
@@ -97,9 +97,9 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Confirm Password -->
+        <!-- Confirmar contraseña -->
         <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+            <x-input-label for="password_confirmation" :value="__('Confirmar contraseña')" />
 
             <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password"
                 name="password_confirmation" required autocomplete="new-password" />
@@ -110,11 +110,11 @@
         <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 mt-6">
             <a class="underline text-sm text-center sm:text-left text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
                 href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+                {{ __('¿Ya tienes una cuenta?') }}
             </a>
 
             <x-primary-button class="w-full sm:w-auto sm:ms-4 justify-center">
-                {{ __('Register') }}
+                {{ __('Registrarse') }}
             </x-primary-button>
         </div>
     </form>

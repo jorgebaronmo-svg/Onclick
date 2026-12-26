@@ -42,9 +42,9 @@ class RegisteredUserController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'senombre' => ['required', 'string', 'max:255'],
+            'senombre' => ['nullable', 'string', 'max:255'],
             'apellido' => ['required', 'string', 'max:255'],
-            'seapellido' => ['required', 'string', 'max:255'],
+            'seapellido' => ['nullable', 'string', 'max:255'],
             'telefono' => ['required', 'string', 'max:255'],
             'direccion' => ['required', 'string', 'max:255'],
             'departamento_id' => ['nullable', 'integer', 'exists:departamentos,id'],
@@ -56,16 +56,16 @@ class RegisteredUserController extends Controller
         $usuarioRoleId = TipoPersona::firstOrCreate(['tipo_persona' => User::ROLE_USUARIO])->id;
 
         $user = User::create([
-            'name' => $validated['name'],
-            'senombre' => $validated['senombre'],
-            'apellido' => $validated['apellido'],
-            'seapellido' => $validated['seapellido'],
-            'telefono' => $validated['telefono'],
-            'direccion' => $validated['direccion'],
+            'name' => trim($validated['name']),
+            'senombre' => isset($validated['senombre']) && trim($validated['senombre']) !== '' ? trim($validated['senombre']) : null,
+            'apellido' => trim($validated['apellido']),
+            'seapellido' => isset($validated['seapellido']) && trim($validated['seapellido']) !== '' ? trim($validated['seapellido']) : null,
+            'telefono' => trim($validated['telefono']),
+            'direccion' => trim($validated['direccion']),
             'municipio_id' => $validated['municipio_id'],
             'tipo_persona_id' => $usuarioRoleId,
             'activo' => true,
-            'email' => $validated['email'],
+            'email' => strtolower(trim($validated['email'])),
             'password' => Hash::make($validated['password']),
         ]);
 

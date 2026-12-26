@@ -4,6 +4,10 @@
         (mínimo 8 caracteres, incluyendo mayúsculas, minúsculas y números).
     </div>
 
+    <div class="mb-4 rounded-md bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">
+        Revisa también Spam o Promociones. Si reenvías, usa siempre el código más reciente.
+    </div>
+
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     @if (session('warning'))

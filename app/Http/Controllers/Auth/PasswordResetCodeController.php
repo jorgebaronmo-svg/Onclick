@@ -48,7 +48,7 @@ class PasswordResetCodeController extends Controller
         $flashKey = $dispatch['mail_sent'] ? 'status' : 'warning';
         $flashMsg = $dispatch['mail_sent']
             ? 'Te enviamos un código de recuperación de 6 dígitos (vigente por 10 minutos).'
-            : 'Se generó el código de recuperación, pero falló el envío SMTP. Revisa el registro del servidor.';
+            : 'Se generó el código de recuperación, pero no fue posible enviarlo por correo en este momento.';
 
         return redirect()->route('password.code.form')->with($flashKey, $flashMsg);
     }

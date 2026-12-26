@@ -48,6 +48,12 @@
                     <textarea id="descripcion" name="descripcion" class="form-control">{{ old('descripcion', $cancha->descripcion) }}</textarea>
                 </div>
 
+                <div class="mb-3 form-check">
+                    <input type="hidden" name="activo" value="0">
+                    <input type="checkbox" class="form-check-input" id="activo" name="activo" value="1" {{ old('activo', $cancha->activo) ? 'checked' : '' }}>
+                    <label class="form-check-label" for="activo">Cancha activa</label>
+                </div>
+
                 <button type="submit" class="btn btn-primary">Actualizar datos</button>
                 <a href="{{ route('canchas.listar') }}" class="btn btn-secondary">Volver a Canchas</a>
             </form>

@@ -4,12 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Cancha;
 use App\Models\CentroDeportivo;
+use App\Services\CatalogManagementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CanchaController extends Controller
 {
+    public function __construct(
+        private readonly CatalogManagementService $catalogManagementService
+    ) {
+    }
     public function CanchasUser(Request $request): View|RedirectResponse
     {
         $centroDeportivoId = $request->integer('centro_deportivo_id');
@@ -129,6 +134,7 @@ class CanchaController extends Controller
             'nombre' => ['required', 'string', 'max:255'],
             'precio' => ['required', 'integer', 'min:1000'],
             'descripcion' => ['nullable', 'string', 'max:1000'],
+            'activo' => ['nullable', 'boolean'],
             'imagen' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
         ]);
 
@@ -138,6 +144,7 @@ class CanchaController extends Controller
             'nombre' => $validated['nombre'],
             'precio' => $validated['precio'],
             'descripcion' => $validated['descripcion'] ?? '',
+            'activo' => $request->boolean('activo', $cancha->activo),
         ];
 
         if ($request->hasFile('imagen')) {
@@ -169,19 +176,12 @@ class CanchaController extends Controller
     public function destroy(string $id): RedirectResponse
     {
         $cancha = Cancha::findOrFail($id);
+        $result = $this->catalogManagementService->removeCancha($cancha);
 
-        if ($cancha->reservas()->exists()) {
-            $cancha->forceFill(['activo' => false])->save();
-
-            return redirect()
-                ->route('canchas.listar')
-                ->with('success', 'La cancha tiene reservas asociadas, por lo que fue desactivada para conservar el historial.');
-        }
-
-        $cancha->delete();
+        $flashKey = $result['action'] === 'deleted' ? 'success' : 'warning';
 
         return redirect()
             ->route('canchas.listar')
-            ->with('success', 'Cancha eliminada con éxito.');
+            ->with($flashKey, $result['message']);
     }
 }

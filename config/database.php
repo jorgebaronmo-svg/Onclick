@@ -2,6 +2,25 @@
 
 use Illuminate\Support\Str;
 
+$mysqlSslOptions = static function (): array {
+    if (! extension_loaded('pdo_mysql')) {
+        return [];
+    }
+
+    $sslCaAttr = defined('Pdo\\Mysql::ATTR_SSL_CA') ? \Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
+    $sslCipherAttr = defined('Pdo\\Mysql::ATTR_SSL_CIPHER') ? \Pdo\Mysql::ATTR_SSL_CIPHER : PDO::MYSQL_ATTR_SSL_CIPHER;
+    $sslVerifyAttr = defined('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') ? \Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+
+    $caPath = env('MYSQL_ATTR_SSL_CA');
+    $sslMode = strtoupper((string) env('DB_SSL_MODE', ''));
+
+    return array_filter([
+        $sslCaAttr => $caPath,
+        $sslCipherAttr => $sslMode !== '' ? env('MYSQL_ATTR_SSL_CIPHER', 'DEFAULT') : env('MYSQL_ATTR_SSL_CIPHER'),
+        $sslVerifyAttr => $caPath ? true : ($sslMode === 'REQUIRED' ? false : null),
+    ], static fn ($value) => $value !== null && $value !== '');
+};
+
 return [
 
     /*
@@ -54,9 +73,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => $mysqlSslOptions(),
         ],
 
         'mariadb' => [
@@ -74,9 +91,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => $mysqlSslOptions(),
         ],
 
         'pgsql' => [

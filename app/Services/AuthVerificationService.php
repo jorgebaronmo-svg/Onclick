@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Mail;
 class AuthVerificationService
 {
     public const CODE_TTL_MINUTES = 10;
+    public const RESEND_COOLDOWN_SECONDS = 60;
 
     public function validateCredentials(string $email, string $password): ?User
     {
@@ -28,46 +29,75 @@ class AuthVerificationService
     }
 
     /**
-     * Genera un código OTP de 6 dígitos (vigencia 10 min) y lo envía por correo con tolerancia a fallos SMTP.
+     * Segundos restantes antes de permitir otro reenvío OTP para evitar que clics repetidos invaliden el código en tránsito.
+     */
+    public function getRemainingResendCooldownSeconds(User $user, string $type, int $cooldownSeconds = self::RESEND_COOLDOWN_SECONDS): int
+    {
+        $latest = VerificationCode::where('user_id', $user->id)
+            ->where('type', $type)
+            ->latest('id')
+            ->first();
+
+        if (! $latest || ! $latest->created_at) {
+            return 0;
+        }
+
+        $elapsed = max(0, (int) $latest->created_at->diffInSeconds(now(), false));
+
+        return max(0, $cooldownSeconds - $elapsed);
+    }
+
+    /**
+     * Genera un código OTP de 6 dígitos (vigencia 10 min) y lo envía de forma síncrona por el mailer por defecto.
+     * Solo invalida códigos anteriores si el nuevo envío fue confirmado por el mailer.
      *
      * @return array{verification: VerificationCode, mail_sent: bool, mail_error: ?string}
      */
     public function generateAndSendCode(User $user, string $type): array
     {
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $recipient = strtolower(trim($user->email));
+        $mailer = (string) config('mail.default', 'log');
 
-        $verification = DB::transaction(function () use ($user, $type, $code): VerificationCode {
-            VerificationCode::where('user_id', $user->id)
-                ->where('type', $type)
-                ->where('used', false)
-                ->update(['used' => true]);
+        $mailSent = true;
+        $mailError = null;
+
+        try {
+            Mail::to($recipient)->send(
+                new CodigoVerificacionMail($user, $code, $type, self::CODE_TTL_MINUTES)
+            );
+            Log::info('Código OTP enviado.', [
+                'user_id' => $user->id,
+                'type' => $type,
+                'mailer' => $mailer,
+            ]);
+        } catch (\Throwable $exception) {
+            $mailSent = false;
+            $mailError = 'No pudimos enviar el código de verificación en este momento. Intenta nuevamente.';
+            Log::error('Fallo al enviar código OTP.', [
+                'user_id' => $user->id,
+                'type' => $type,
+                'mailer' => $mailer,
+                'reason' => $this->sanitizeErrorMessage($exception->getMessage(), $code),
+            ]);
+        }
+
+        $verification = DB::transaction(function () use ($user, $type, $code, $mailSent): VerificationCode {
+            if ($mailSent) {
+                VerificationCode::where('user_id', $user->id)
+                    ->where('type', $type)
+                    ->where('used', false)
+                    ->update(['used' => true]);
+            }
 
             return VerificationCode::create([
                 'user_id' => $user->id,
                 'code' => $code,
                 'type' => $type,
                 'expires_at' => now()->addMinutes(self::CODE_TTL_MINUTES),
-                'used' => false,
+                'used' => ! $mailSent,
             ]);
         });
-
-        $mailSent = true;
-        $mailError = null;
-
-        try {
-            Mail::to($user->email)->send(
-                new CodigoVerificacionMail($user, $code, $type, self::CODE_TTL_MINUTES)
-            );
-        } catch (\Throwable $exception) {
-            $mailSent = false;
-            $mailError = $exception->getMessage();
-            Log::error('Fallo al enviar código OTP por SMTP', [
-                'user_id' => $user->id,
-                'email' => $user->email,
-                'type' => $type,
-                'error' => $exception->getMessage(),
-            ]);
-        }
 
         return [
             'verification' => $verification,
@@ -126,5 +156,17 @@ class AuthVerificationService
             'success' => true,
             'message' => 'Contraseña actualizada correctamente. Ya puedes iniciar sesión.',
         ];
+    }
+
+    private function sanitizeErrorMessage(string $message, string $otpCode): string
+    {
+        $gasSecret = (string) config('mail.mailers.gas.secret', '');
+        $sanitized = str_replace($otpCode, '[REDACTED]', $message);
+
+        if ($gasSecret !== '') {
+            $sanitized = str_replace($gasSecret, '[REDACTED]', $sanitized);
+        }
+
+        return $sanitized;
     }
 }

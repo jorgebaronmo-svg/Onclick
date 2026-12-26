@@ -9,6 +9,8 @@ use App\Models\Factura;
 use App\Models\Pago;
 use App\Models\TipoPersona;
 use App\Models\User;
+use App\Services\CatalogManagementService;
+use App\Services\DashboardStatsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -16,6 +18,18 @@ use Illuminate\Validation\Rule;
 
 class ApiAdminController extends Controller
 {
+    public function __construct(
+        private readonly CatalogManagementService $catalogManagementService,
+        private readonly DashboardStatsService $dashboardStatsService
+    ) {
+    }
+
+    public function dashboardStats(): JsonResponse
+    {
+        return response()->json([
+            'data' => $this->dashboardStatsService->getStats(),
+        ]);
+    }
     public function storeCentro(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -36,7 +50,7 @@ class ApiAdminController extends Controller
 
         return response()->json([
             'message' => 'Centro deportivo creado correctamente.',
-            'data' => $centro->load('municipio.departamento'),
+            'data' => $this->formatCentro($centro->load('municipio.departamento')),
         ], 201);
     }
 
@@ -65,7 +79,33 @@ class ApiAdminController extends Controller
 
         return response()->json([
             'message' => 'Centro deportivo actualizado correctamente.',
-            'data' => $centro->fresh('municipio.departamento'),
+            'data' => $this->formatCentro($centro->fresh('municipio.departamento')),
+        ]);
+    }
+
+    public function toggleCentroEstado(int $id): JsonResponse
+    {
+        $centro = CentroDeportivo::findOrFail($id);
+        $centro->forceFill(['activo' => ! $centro->activo])->save();
+
+        $estadoTexto = $centro->activo ? 'activada' : 'desactivada';
+
+        return response()->json([
+            'message' => "La sede '{$centro->nombre}' fue {$estadoTexto}.",
+            'data' => $this->formatCentro($centro->fresh('municipio.departamento')),
+        ]);
+    }
+
+    public function destroyCentro(int $id): JsonResponse
+    {
+        $centro = CentroDeportivo::findOrFail($id);
+        $result = $this->catalogManagementService->removeCentro($centro);
+
+        return response()->json([
+            'message' => $result['message'],
+            'action' => $result['action'],
+            'dependencies_count' => $result['dependencies_count'],
+            'data' => $result['centro'] ? $this->formatCentro($result['centro']) : null,
         ]);
     }
 
@@ -86,7 +126,7 @@ class ApiAdminController extends Controller
 
         return response()->json([
             'message' => 'Cancha creada correctamente.',
-            'data' => $cancha->load('centroDeportivo.municipio'),
+            'data' => $this->formatCancha($cancha->load('centroDeportivo.municipio')),
         ], 201);
     }
 
@@ -106,8 +146,73 @@ class ApiAdminController extends Controller
 
         return response()->json([
             'message' => 'Cancha actualizada correctamente.',
-            'data' => $cancha->fresh('centroDeportivo.municipio'),
+            'data' => $this->formatCancha($cancha->fresh('centroDeportivo.municipio')),
         ]);
+    }
+
+    public function toggleCanchaEstado(int $id): JsonResponse
+    {
+        $cancha = Cancha::findOrFail($id);
+        $cancha->forceFill(['activo' => ! $cancha->activo])->save();
+
+        $estadoTexto = $cancha->activo ? 'activada' : 'puesta en mantenimiento';
+
+        return response()->json([
+            'message' => "La cancha '{$cancha->nombre}' fue {$estadoTexto}.",
+            'data' => $this->formatCancha($cancha->fresh('centroDeportivo.municipio')),
+        ]);
+    }
+
+    public function destroyCancha(int $id): JsonResponse
+    {
+        $cancha = Cancha::findOrFail($id);
+        $result = $this->catalogManagementService->removeCancha($cancha);
+
+        return response()->json([
+            'message' => $result['message'],
+            'action' => $result['action'],
+            'dependencies_count' => $result['dependencies_count'],
+            'data' => $result['cancha'] ? $this->formatCancha($result['cancha']) : null,
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function formatCentro(CentroDeportivo $centro): array
+    {
+        return [
+            'id' => $centro->id,
+            'nombre' => $centro->nombre,
+            'direccion' => $centro->direccion,
+            'telefono' => $centro->telefono,
+            'numero_canchas' => (int) $centro->numero_canchas,
+            'descripcion' => $centro->descripcion,
+            'parqueadero' => $centro->parqueadero,
+            'municipio_id' => $centro->municipio_id,
+            'ciudad' => $centro->municipio?->nombre,
+            'departamento' => $centro->municipio?->departamento?->nombre,
+            'imagen_url' => $centro->imagen ? asset('img/'.$centro->imagen) : null,
+            'activo' => (bool) $centro->activo,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function formatCancha(Cancha $cancha): array
+    {
+        return [
+            'id' => $cancha->id,
+            'centro_deportivo_id' => $cancha->centro_deportivo_id,
+            'sede' => $cancha->centroDeportivo?->nombre,
+            'ciudad' => $cancha->centroDeportivo?->municipio?->nombre,
+            'nombre' => $cancha->nombre,
+            'precio' => (int) $cancha->precio,
+            'descripcion' => $cancha->descripcion,
+            'imagen_url' => $cancha->imagen ? asset('img/'.$cancha->imagen) : null,
+            'activo' => (bool) $cancha->activo,
+        ];
     }
 
     public function usuarios(): JsonResponse

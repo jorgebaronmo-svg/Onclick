@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Cancha;
 use App\Models\CentroDeportivo;
+use App\Models\Municipio;
 use App\Services\ReservaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,33 @@ class ApiCatalogController extends Controller
     public function __construct(
         private readonly ReservaService $reservaService
     ) {
+    }
+
+    public function municipios(Request $request): JsonResponse
+    {
+        $query = Municipio::with('departamento:id,nombre')
+            ->orderBy('nombre');
+
+        if ($request->filled('q')) {
+            $term = trim($request->string('q')->toString());
+            if ($term !== '') {
+                $query->where('nombre', 'like', "%{$term}%");
+            }
+        }
+
+        if ($request->filled('limit')) {
+            $limit = max(1, min(2000, $request->integer('limit')));
+            $query->limit($limit);
+        }
+
+        $municipios = $query->get(['id', 'nombre', 'departamento_id'])->map(fn (Municipio $m): array => [
+            'id' => $m->id,
+            'nombre' => $m->nombre,
+            'departamento_id' => $m->departamento_id,
+            'departamento' => $m->departamento?->nombre,
+        ]);
+
+        return response()->json(['data' => $municipios]);
     }
 
     public function centrosDeportivos(Request $request): JsonResponse
