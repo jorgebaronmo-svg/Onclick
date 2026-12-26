@@ -17,3 +17,23 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Logs y entorno (conserva .env.example)
+!.env.example
+storage/logs/*.log
+
+# Móvil (Android / Gradle) y firmas
+.gradle/
+.idea/
+build/
+local.properties
+*.jks
+*.keystore
+
+# Escritorio (Python / Java) y binarios (publicar en GitHub Releases)
+__pycache__/
+dist/
+*.apk
+*.exe
+*.jar
+!mobile/gradle/wrapper/gradle-wrapper.jar

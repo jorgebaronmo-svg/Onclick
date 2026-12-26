@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Java / Maven / Gradle
+target/
+*.class
+*.log
+.gradle/
+build/
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secretos y binarios compilados (publicar en GitHub Releases)
+.env
+.env.*
+!.env.example
+dist/
+*.exe
+*.jar
+*.msi
+*.dmg
