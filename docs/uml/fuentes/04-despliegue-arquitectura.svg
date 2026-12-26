@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760">
+  <rect width="1360" height="760" fill="#ffffff"/>
+  <defs>
+    <marker id="depArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#3b5d50"/>
+    </marker>
+  </defs>
+  
+  <rect x="0" y="0" width="1360" height="74" fill="#3b5d50"/>
+  <rect x="0" y="70" width="1360" height="4" fill="#f9bf29"/>
+  <text x="32" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">UML 04 — Diagrama de Despliegue y Arquitectura Multiplataforma</text>
+  <text x="32" y="56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#dce8e3">Infraestructura real en producción (Render + Aiven MySQL SSL + Google Apps Script + GitHub Releases)</text>
+  <text x="1328" y="44" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#f9bf29">ONCLICK · v1.0</text>
+
+  <!-- Clientes -->
+  <text x="190" y="114" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#284037">CAPA DE CLIENTES</text>
+
+  <rect x="45" y="136" width="290" height="128" rx="12" fill="#e8f0ec" stroke="#3b5d50" stroke-width="2"/>
+  <text x="190" y="166" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#284037">Navegador Web (PC / Móvil)</text>
+  <text x="190" y="188" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#1f2925">Vistas Blade + Bootstrap 5</text>
+  <text x="190" y="207" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5c6b65">FullCalendar · Chart.js · 2FA Sesión</text>
+  <text x="190" y="226" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3b5d50">https://onclick-0ffw.onrender.com</text>
+  <text x="190" y="245" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5c6b65">Estado: En línea (HTTP 200)</text>
+
+  <rect x="45" y="294" width="290" height="142" rx="12" fill="#e8f1fb" stroke="#1c4e80" stroke-width="2"/>
+  <text x="190" y="324" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c4e80">App Android (mobile/)</text>
+  <text x="190" y="346" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#1f2925">Kotlin + Jetpack Compose · Retrofit</text>
+  <text x="190" y="365" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5c6b65">com.onclick.app · Release firmada v1.0.0</text>
+  <text x="190" y="384" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1c4e80">HTTPS obligatorio en release</text>
+  <text x="190" y="403" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5c6b65">API: /api/ · Sanctum Bearer Token</text>
+  <text x="190" y="421" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5c6b65">Ícono adaptativo #3B5D50 · 13,33 MiB</text>
+
+  <rect x="45" y="466" width="290" height="110" rx="12" fill="#f7f7f7" stroke="#8a9691" stroke-width="2" stroke-dasharray="7,4"/>
+  <text x="190" y="498" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#5c6b65">App de Escritorio (desktop/)</text>
+  <text x="190" y="520" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5c6b65">Python / Java (arquitectura prevista)</text>
+  <text x="190" y="544" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#9a5b00">Estado: Pendiente de integración</text>
+  <text x="190" y="562" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5c6b65">Rama esperada: feat/desktop-app</text>
+
+  <!-- Nodo Render -->
+  <text x="680" y="114" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#284037">SERVIDOR DE APLICACIÓN</text>
+  <rect x="465" y="140" width="430" height="390" rx="14" fill="#f4f8f6" stroke="#3b5d50" stroke-width="2.4"/>
+  <text x="680" y="170" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#284037">&lt;&lt;cloud PaaS&gt;&gt; Render Web Service</text>
+  <text x="680" y="191" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#5c6b65">Plan Free · Región Virginia · Docker (PHP 8.4 + Apache)</text>
+
+  <rect x="495" y="212" width="370" height="90" rx="8" fill="#ffffff" stroke="#b8c7c0"/>
+  <text x="680" y="236" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2925">Onclick Backend — Laravel 11.57.2</text>
+  <text x="680" y="257" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#5c6b65">Rutas Web (routes/web.php, auth.php) · API (routes/api.php)</text>
+  <text x="680" y="276" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#5c6b65">Servicios: AuthVerification · CatalogManagement · DashboardStats</text>
+  <text x="680" y="294" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.2" fill="#3b5d50">Health checks: /up y /api/health (HTTP 200)</text>
+
+  <rect x="495" y="318" width="370" height="84" rx="8" fill="#ffffff" stroke="#b8c7c0"/>
+  <text x="680" y="342" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2925">Seguridad y Contenedor</text>
+  <text x="680" y="362" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.6" fill="#5c6b65">Variables de entorno en Render (sin .env en Git)</text>
+  <text x="680" y="380" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.6" fill="#5c6b65">.dockerignore excluye mobile/, desktop/, docs/, descargas/</text>
+  <text x="680" y="396" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.4" fill="#5c6b65">trustProxies('*') · HTTPS forzado en production · throttle</text>
+
+  <rect x="495" y="418" width="370" height="86" rx="8" fill="#fff7df" stroke="#d9b24c"/>
+  <text x="680" y="442" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#7a4c00">Build multi-stage Dockerfile</text>
+  <text x="680" y="462" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1f2925">1) node:20-alpine → npm ci &amp;&amp; npm run build (Vite)</text>
+  <text x="680" y="480" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#1f2925">2) php:8.4-apache → composer --no-dev · puerto $PORT</text>
+  <text x="680" y="497" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5c6b65">Auto-Deploy conectado a GitHub (jorgebaronmo-svg/Onclick)</text>
+
+  <!-- Servicios externos -->
+  <text x="1165" y="114" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#284037">SERVICIOS EXTERNOS</text>
+
+  <rect x="1005" y="140" width="310" height="122" rx="12" fill="#eef2f5" stroke="#3e5363" stroke-width="2"/>
+  <text x="1160" y="170" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#243542">Aiven MySQL 8</text>
+  <text x="1160" y="192" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1f2925">Base de datos gestionada en la nube</text>
+  <text x="1160" y="211" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#243542">DB_SSL_MODE=REQUIRED</text>
+  <text x="1160" y="230" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#5c6b65">Tablas: users, sedes, canchas, reservas,</text>
+  <text x="1160" y="246" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#5c6b65">pagos, verification_codes, sessions, tokens</text>
+
+  <rect x="1005" y="294" width="310" height="114" rx="12" fill="#e8f1fb" stroke="#1c4e80" stroke-width="2"/>
+  <text x="1160" y="324" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c4e80">Google Apps Script (GAS)</text>
+  <text x="1160" y="346" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1f2925">Mailer HTTP/HTTPS (puerto 443)</text>
+  <text x="1160" y="365" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Envío OTP sin bloqueo SMTP de Render Free</text>
+  <text x="1160" y="384" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.3" fill="#1c4e80">Valida JSON {"ok": true} y GAS_MAIL_SECRET</text>
+
+  <rect x="1005" y="440" width="310" height="126" rx="12" fill="#f9f5ff" stroke="#5b3e96" stroke-width="2"/>
+  <text x="1160" y="470" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#462d78">GitHub + Releases + SonarCloud</text>
+  <text x="1160" y="492" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" fill="#1f2925">jorgebaronmo-svg/Onclick</text>
+  <text x="1160" y="511" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Release v1.0.0 → app-release.apk (13,33 MiB)</text>
+  <text x="1160" y="530" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">PRs → revisión estática SonarCloud</text>
+  <text x="1160" y="549" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" fill="#5c6b65">Keystore local fuera del repositorio Git</text>
+
+  <!-- Flechas -->
+  <g stroke="#3b5d50" stroke-width="2" fill="none" marker-end="url(#depArrow)">
+    <line x1="335" y1="200" x2="462" y2="245"/>
+    <line x1="335" y1="365" x2="462" y2="295"/>
+    <line x1="895" y1="245" x2="1002" y2="200"/>
+    <line x1="895" y1="310" x2="1002" y2="348"/>
+  </g>
+  <line x1="335" y1="520" x2="462" y2="430" stroke="#8a9691" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#depArrow)"/>
+  <line x1="1005" y1="490" x2="898" y2="465" stroke="#5b3e96" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#depArrow)"/>
+
+  <!-- Etiquetas de protocolo -->
+  <text x="398" y="210" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#284037">HTTPS</text>
+  <text x="398" y="322" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1c4e80">REST/JSON</text>
+  <text x="950" y="214" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#243542">MySQL SSL</text>
+  <text x="950" y="320" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1c4e80">HTTPS 443</text>
+
+  <!-- Nota almacenamiento efímero -->
+  <rect x="45" y="616" width="1270" height="82" rx="8" fill="#fdecea" stroke="#e2b4b0"/>
+  <text x="65" y="642" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b3261e">Nota operativa de infraestructura (Render Free):</text>
+  <text x="65" y="662" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1f2925">El disco local del contenedor es efímero: las imágenes incluidas en el repositorio (public/img/) persisten, pero las imágenes nuevas subidas por</text>
+  <text x="65" y="680" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#1f2925">formulario se pierden al reiniciar/redesplegar. Se recomienda almacenamiento externo (ej. Cloudinary) como trabajo futuro.</text>
+
+  
+  <line x1="24" y1="728" x2="1336" y2="728" stroke="#dce4e0" stroke-width="1"/>
+  <text x="28" y="747" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Onclick · docs/uml/04-despliegue-arquitectura.png · Sin credenciales ni secretos expuestos</text>
+  <text x="1332" y="747" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Autores: Jorge Luis Barón · Yesid Arroyo · Kevin Albeiro Díaz</text>
+</svg>

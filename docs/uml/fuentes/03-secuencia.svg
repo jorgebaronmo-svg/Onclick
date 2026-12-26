@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="820" viewBox="0 0 1380 820">
+  <rect width="1380" height="820" fill="#ffffff"/>
+  <defs>
+    <marker id="seqArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#3b5d50"/>
+    </marker>
+  </defs>
+  
+  <rect x="0" y="0" width="1380" height="74" fill="#3b5d50"/>
+  <rect x="0" y="70" width="1380" height="4" fill="#f9bf29"/>
+  <text x="32" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">UML 03 — Diagrama de Secuencia (Autenticación 2FA OTP y Consumo HTTPS)</text>
+  <text x="32" y="56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#dce8e3">Flujo real implementado: login → envío OTP vía GAS → validación → token Sanctum → consulta de API</text>
+  <text x="1348" y="44" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#f9bf29">ONCLICK · v1.0</text>
+  
+    <rect x="44" y="96" width="172" height="50" rx="8" fill="#e8f0ec" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="130" y="117" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2925"><tspan x="130" dy="0">Usuario</tspan><tspan x="130" dy="15">(Web / APK)</tspan></text>
+    <line x1="130" y1="146" x2="130" y2="758" stroke="#99a8a2" stroke-width="1.5" stroke-dasharray="6,5"/>
+  
+    <rect x="314" y="96" width="172" height="50" rx="8" fill="#e8f0ec" stroke="#3b5d50" stroke-width="1.8"/>
+    <text x="400" y="117" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2925"><tspan x="400" dy="0">API / Web</tspan><tspan x="400" dy="15">Laravel</tspan></text>
+    <line x1="400" y1="146" x2="400" y2="758" stroke="#99a8a2" stroke-width="1.5" stroke-dasharray="6,5"/>
+  
+    <rect x="604" y="96" width="172" height="50" rx="8" fill="#fff7df" stroke="#9a5b00" stroke-width="1.8"/>
+    <text x="690" y="117" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2925"><tspan x="690" dy="0">AuthVerification</tspan><tspan x="690" dy="15">Service</tspan></text>
+    <line x1="690" y1="146" x2="690" y2="758" stroke="#99a8a2" stroke-width="1.5" stroke-dasharray="6,5"/>
+  
+    <rect x="884" y="96" width="172" height="50" rx="8" fill="#eef2f5" stroke="#3e5363" stroke-width="1.8"/>
+    <text x="970" y="117" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2925"><tspan x="970" dy="0">Aiven MySQL</tspan><tspan x="970" dy="15">(SSL)</tspan></text>
+    <line x1="970" y1="146" x2="970" y2="758" stroke="#99a8a2" stroke-width="1.5" stroke-dasharray="6,5"/>
+  
+    <rect x="1154" y="96" width="172" height="50" rx="8" fill="#e8f1fb" stroke="#1c4e80" stroke-width="1.8"/>
+    <text x="1240" y="117" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2925"><tspan x="1240" dy="0">Google Apps</tspan><tspan x="1240" dy="15">Script (GAS)</tspan></text>
+    <line x1="1240" y1="146" x2="1240" y2="758" stroke="#99a8a2" stroke-width="1.5" stroke-dasharray="6,5"/>
+  
+
+  <!-- Bloque 1: Login + OTP -->
+  <rect x="44" y="168" width="1290" height="238" rx="8" fill="#3b5d5008" stroke="#b8c7c0" stroke-width="1.2"/>
+  <text x="58" y="187" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#284037">FASE 1 · Inicio de sesión y envío de código 2FA (throttle:10,1)</text>
+  
+    <line x1="130" y1="212" x2="398" y2="212" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="142.60000000000002" y="193" width="244.79999999999998" height="16" rx="3" fill="#ffffff"/>
+    <text x="265" y="205" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">1. POST /api/login {email, password}</text>
+  
+    <line x1="400" y1="246" x2="688" y2="246" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="412.4" y="227" width="265.2" height="16" rx="3" fill="#ffffff"/>
+    <text x="545" y="239" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">2. validateCredentials(email, password)</text>
+  
+    <line x1="690" y1="280" x2="968" y2="280" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="673.6" y="261" width="312.8" height="16" rx="3" fill="#ffffff"/>
+    <text x="830" y="273" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">3. SELECT users WHERE email = ? AND activo = 1</text>
+  
+    <line x1="970" y1="310" x2="692" y2="310" stroke="#3e5363" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#seqArrow)"/>
+    <rect x="751.8" y="291" width="156.4" height="16" rx="3" fill="#ffffff"/>
+    <text x="830" y="303" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">4. Registro User válido</text>
+  
+    <line x1="690" y1="344" x2="1238" y2="344" stroke="#1c4e80" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="784.8" y="325" width="360.4" height="16" rx="3" fill="#ffffff"/>
+    <text x="965" y="337" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">5. POST HTTPS /exec {secret, to, subject, html, text}</text>
+  
+    <line x1="1240" y1="376" x2="692" y2="376" stroke="#1c4e80" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#seqArrow)"/>
+    <rect x="765" y="357" width="400" height="16" rx="3" fill="#ffffff"/>
+    <text x="965" y="369" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">6. HTTP 200 JSON {"ok": true} (si falla, no invalida OTP previo)</text>
+
+  <!-- Bloque 2: Persistencia OTP y verificación -->
+  <rect x="44" y="422" width="1290" height="190" rx="8" fill="#f9bf2912" stroke="#e0c272" stroke-width="1.2"/>
+  <text x="58" y="441" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9a5b00">FASE 2 · Registro OTP y verificación (vigencia 10 min · reenvío con cooldown 60 s)</text>
+  
+    <line x1="690" y1="466" x2="968" y2="466" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="632.8" y="447" width="394.4" height="16" rx="3" fill="#ffffff"/>
+    <text x="830" y="459" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">7. Transacción: invalida OTP previos y guarda nuevo código</text>
+  
+    <line x1="400" y1="498" x2="132" y2="498" stroke="#3b5d50" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#seqArrow)"/>
+    <rect x="65" y="479" width="400" height="16" rx="3" fill="#ffffff"/>
+    <text x="265" y="491" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">8. {requires_2fa: true, mail_sent: true, expires_in_minutes: 10}</text>
+  
+    <line x1="130" y1="534" x2="398" y2="534" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="95" y="515" width="340" height="16" rx="3" fill="#ffffff"/>
+    <text x="265" y="527" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">9. POST /api/verify-2fa {email, code, device_name}</text>
+  
+    <line x1="400" y1="566" x2="968" y2="566" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="485" y="547" width="400" height="16" rx="3" fill="#ffffff"/>
+    <text x="685" y="559" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">10. Verifica code (lockForUpdate), marca used=1 y crea token Sanctum</text>
+  
+    <line x1="400" y1="598" x2="132" y2="598" stroke="#3b5d50" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#seqArrow)"/>
+    <rect x="139.2" y="579" width="251.6" height="16" rx="3" fill="#ffffff"/>
+    <text x="265" y="591" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">11. 200 OK {token Bearer, role, user}</text>
+
+  <!-- Bloque 3: Consumo protegido APK / Web -->
+  <rect x="44" y="628" width="1290" height="118" rx="8" fill="#1c4e800a" stroke="#b6cde3" stroke-width="1.2"/>
+  <text x="58" y="647" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1c4e80">FASE 3 · Operaciones protegidas (Reservas, Dashboard Admin, CRUD Sedes/Canchas)</text>
+  
+    <line x1="130" y1="676" x2="398" y2="676" stroke="#1c4e80" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="65" y="657" width="400" height="16" rx="3" fill="#ffffff"/>
+    <text x="265" y="669" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">12. GET /api/admin/dashboard/stats (Bearer + Accept: application/json)</text>
+  
+    <line x1="400" y1="706" x2="968" y2="706" stroke="#3b5d50" stroke-width="1.8"  marker-end="url(#seqArrow)"/>
+    <rect x="501.4" y="687" width="367.2" height="16" rx="3" fill="#ffffff"/>
+    <text x="685" y="699" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">13. Consultas solo lectura (Pagado / reservas válidas)</text>
+  
+    <line x1="400" y1="734" x2="132" y2="734" stroke="#1c4e80" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#seqArrow)"/>
+    <rect x="65" y="715" width="400" height="16" rx="3" fill="#ffffff"/>
+    <text x="265" y="727" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1f2925">14. 200 JSON {kpis, ingresos_por_mes, canchas_mas_solicitadas, demanda_por_dia}</text>
+
+  
+  <line x1="24" y1="788" x2="1356" y2="788" stroke="#dce4e0" stroke-width="1"/>
+  <text x="28" y="807" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Onclick · docs/uml/03-secuencia.png · Si no hay token, Laravel responde HTTP 401 {"message":"Unauthenticated."}</text>
+  <text x="1352" y="807" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" fill="#5c6b65">Autores: Jorge Luis Barón · Yesid Arroyo · Kevin Albeiro Díaz</text>
+</svg>

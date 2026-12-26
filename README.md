@@ -11,8 +11,6 @@ Proyecto académico multiplataforma desarrollado para la asignatura **Calidad de
 | **Jorge Luis Barón Moreno** | Desarrollador Frontend / UI/UX, Integración Web/API, Despliegue Render/Aiven y App Android (`mobile/`) | `@jorgebaronmo-svg` |
 | **Yesid Arroyo Sanchez** | Líder Técnico y Desarrollador Backend | `@ayesid` |
 | **Kevin Albeiro Díaz Altamar** | Analista Funcional y Documentador Técnico | `[COMPLETAR]` |
-| **Andrés Felipe Quevedo Castañeda** | Aseguramiento de Calidad (QA) y Tester | `[COMPLETAR]` |
-| **Nelson Alba** *(commits históricos)* / Encargado de Escritorio (`desktop/`) | Colaborador / Módulo Desktop (*en integración*) | `[COMPLETAR]` |
 
 ---
 
@@ -54,7 +52,7 @@ Onclick/
   - Health Check Web: https://onclick-0ffw.onrender.com/up
   - Health Check API: https://onclick-0ffw.onrender.com/api/health
 - **Descargas (APK Android y futuro Ejecutable Desktop):** https://github.com/jorgebaronmo-svg/Onclick/releases *(ver [descargas/README.md](descargas/README.md))*
-- **Documentación del proyecto:** [`docs/`](docs/)
+- **Documentación del proyecto (IEEE, BD, UML, Calidad y Pruebas):** [`docs/README.md`](docs/README.md)
 - **Video de sustentación:** `[COMPLETAR: enlace al video]`
 
 ---
