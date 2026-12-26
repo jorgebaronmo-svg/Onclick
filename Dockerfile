@@ -11,7 +11,7 @@ COPY public ./public
 COPY vite.config.js tailwind.config.js postcss.config.cjs ./
 RUN npm run build
 
-FROM php:8.3-apache AS production
+FROM php:8.4-apache AS production
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
