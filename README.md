@@ -20,7 +20,7 @@ Todos los clientes comparten **un único backend Laravel + API REST JSON** y la 
 
 - **Web (HTML/Blade + Panel Admin):** Laravel 11 servido desde la raíz del repositorio en **Render** (Docker, PHP 8.4 + Apache).
 - **Móvil (`mobile/` — Android APK):** App nativa en **Kotlin + Jetpack Compose** (`com.onclick.app`), con login 2FA por correo OTP (Google Apps Script HTTPS), reenvío con cooldown, registro opcional de segundo nombre/apellido, reservas, dashboard estadístico nativo con `Canvas` y CRUD completo de sedes/canchas para administradores.
-- **Escritorio (`desktop/`):** *Pendiente de integración* — carpeta preparada para que el integrante encargado suba la app (Python/Java) en su propia rama `feat/desktop-app`.
+- **Escritorio (`desktop/`):** App para Windows en **Python + CustomTkinter** conectada por HTTPS a la misma API REST, con login 2FA por correo OTP, reservas, panel administrativo con gráficos e instalador `Onclick-Setup.exe`.
 
 ---
 
@@ -33,7 +33,7 @@ Onclick/
 ├── app/, bootstrap/, config/, database/, public/, resources/, routes/, storage/   # Backend + Web Laravel (Render)
 ├── docker/, Dockerfile, .dockerignore, composer.json, package.json, vite.config.js
 ├── mobile/                  # Código fuente Android (Kotlin + Jetpack Compose) sin binarios ni firmas
-├── desktop/                 # Pendiente de integración (README.md y .gitignore listos)
+├── desktop/                 # Código fuente de escritorio (Python + CustomTkinter) sin binarios
 ├── docs/
 │   ├── base-de-datos/       # Diagramas ER y documentación del esquema (no migraciones vivas)
 │   ├── plantilla/           # Plantilla IEEE (.docx)
@@ -51,7 +51,7 @@ Onclick/
 - **Aplicación Web y API en producción (Render):** https://onclick-0ffw.onrender.com
   - Health Check Web: https://onclick-0ffw.onrender.com/up
   - Health Check API: https://onclick-0ffw.onrender.com/api/health
-- **Descargas (APK Android y futuro Ejecutable Desktop):** https://github.com/jorgebaronmo-svg/Onclick/releases *(ver [descargas/README.md](descargas/README.md))*
+- **Descargas (APK Android e instalador de Windows):** https://github.com/jorgebaronmo-svg/Onclick/releases/tag/v1.0.0 *(ver [descargas/README.md](descargas/README.md))*
 - **Documentación del proyecto (IEEE, BD, UML, Calidad y Pruebas):** [`docs/README.md`](docs/README.md)
 - **Video de sustentación:** `[COMPLETAR: enlace al video]`
 
@@ -94,7 +94,13 @@ php artisan serve --host=0.0.0.0 --port=8000
    - Más detalles en [`mobile/API_SETUP.md`](mobile/API_SETUP.md).
 
 ### 3. App de Escritorio (`desktop/`)
-- *Pendiente de integración.* Consulta [`desktop/README.md`](desktop/README.md).
+Requiere Python 3 en Windows:
+```bat
+cd desktop
+pip install -r requirements.txt
+python main.py
+```
+Se conecta a la API de producción sin configuración. Para usar un backend local, define `ONCLICK_API_URL=http://127.0.0.1:8000/api`. Más detalles en [`desktop/README.md`](desktop/README.md).
 
 ---
 
