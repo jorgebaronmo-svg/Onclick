@@ -189,10 +189,9 @@
 
     <!-- Modal Simular Pago Posterior -->
     <div class="modal fade" id="payNowModal" tabindex="-1" aria-labelledby="payNowModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form method="POST" id="payNowForm" action="">
-                    @csrf
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <form method="POST" id="payNowForm" action="" class="modal-content">
+                @csrf
                     <div class="modal-header bg-success text-white">
                         <h2 class="modal-title h5 mb-0" id="payNowModalLabel">Simular Pago de Reserva</h2>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -220,8 +219,7 @@
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-success">Simular Pago Ahora</button>
                     </div>
-                </form>
-            </div>
+            </form>
         </div>
     </div>
 
