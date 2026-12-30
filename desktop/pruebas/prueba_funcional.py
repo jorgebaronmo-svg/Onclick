@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-sys.path.insert(0, os.environ.get("ONCLICK_CODIGO", str(AQUI.parent / "codigo-fuente")))
+sys.path.insert(0, os.environ.get("ONCLICK_CODIGO", str(AQUI.parent)))
 if not os.environ.get("ONCLICK_API_URL", "").startswith(("http://127.0.0.1", "http://localhost")):
     sys.exit("Estas pruebas crean y borran datos: define ONCLICK_API_URL con un backend local.")
 

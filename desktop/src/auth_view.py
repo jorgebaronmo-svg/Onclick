@@ -10,7 +10,7 @@ from . import theme as T
 from .images import logo
 from .widgets import Aviso, Boton, Buscador, Campo, Desplazable, Dialogo, Tarjeta, Texto
 
-CORREO = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+CORREO = re.compile(r"^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$")
 REGLA_CLAVE = "Mín. 8 caracteres, con mayúscula, minúscula y número."
 
 
