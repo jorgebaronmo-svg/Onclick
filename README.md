@@ -14,6 +14,50 @@ Proyecto académico multiplataforma desarrollado para la asignatura **Calidad de
 
 ---
 
+## Guía rápida para el docente
+
+- **Documento final (PDF):** https://github.com/jorgebaronmo-svg/Onclick/blob/main/docs/ieee/Proyecto-Onclick-IEEE.pdf
+- **Video de sustentación:** `[COMPLETAR: enlace al video]`
+
+### 1. Ver y usar el sistema
+
+| Entregable | Qué encontrará |
+|---|---|
+| [Sitio web](https://onclick-0ffw.onrender.com) | Página en producción; la primera carga puede tardar cerca de un minuto |
+| [Instalador de Windows](https://github.com/jorgebaronmo-svg/Onclick/releases/download/v1.0.0/Onclick-Setup.exe) | Descarga directa del .exe |
+| [APK de Android](https://github.com/jorgebaronmo-svg/Onclick/releases/download/v1.0.0/app-release.apk) | Descarga directa del .apk |
+| [Release v1.0.0](https://github.com/jorgebaronmo-svg/Onclick/releases/tag/v1.0.0) | Página con ambos instaladores |
+
+### 2. Código fuente
+
+| Entregable | Qué encontrará |
+|---|---|
+| [Web y API](https://github.com/jorgebaronmo-svg/Onclick) | Laravel, en la raíz del repositorio |
+| [Aplicación móvil](https://github.com/jorgebaronmo-svg/Onclick/tree/main/mobile) | Kotlin y Jetpack Compose |
+| [Aplicación de escritorio](https://github.com/jorgebaronmo-svg/Onclick/tree/main/desktop) | Python y CustomTkinter |
+| [README](https://github.com/jorgebaronmo-svg/Onclick/blob/main/README.md) | Instrucciones de instalación y ejecución |
+
+### 3. Documentación y evidencias
+
+| Entregable | Qué encontrará |
+|---|---|
+| [Toda la documentación](https://github.com/jorgebaronmo-svg/Onclick/tree/main/docs) | Carpeta completa, con índice |
+| [Diagramas UML](https://github.com/jorgebaronmo-svg/Onclick/tree/main/docs/uml) | Casos de uso, clases, secuencia y despliegue |
+| [Base de datos](https://github.com/jorgebaronmo-svg/Onclick/tree/main/docs/base-de-datos) | Diagrama, diccionario y esquema |
+| [Pruebas](https://github.com/jorgebaronmo-svg/Onclick/tree/main/docs/pruebas) | Plan, informe y capturas |
+| [Calidad y métricas](https://github.com/jorgebaronmo-svg/Onclick/tree/main/docs/calidad) | Normas ISO y reportes de SonarQube |
+| [SonarQube Cloud](https://sonarcloud.io/project/overview?id=jorgebaronmo-svg_Onclick) | Tablero público de calidad |
+
+### 4. Trabajo en equipo
+
+| Entregable | Qué encontrará |
+|---|---|
+| [Commits](https://github.com/jorgebaronmo-svg/Onclick/commits/main) | Historial de aportes |
+| [Pull requests](https://github.com/jorgebaronmo-svg/Onclick/pulls?q=is%3Apr+is%3Amerged) | Cambios integrados |
+| [Primera versión del escritorio](https://github.com/kevindiaz15/app-de-escritorio) | Antecedente de Kevin Díaz; no es la versión final |
+
+---
+
 ## Arquitectura Multiplataforma
 
 Todos los clientes comparten **un único backend Laravel + API REST JSON** y la misma base de datos gestionada **Aiven MySQL (SSL obligatorio)**:
