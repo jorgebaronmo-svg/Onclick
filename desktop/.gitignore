@@ -25,6 +25,7 @@ Thumbs.db
 .env.*
 !.env.example
 dist/
+*.spec
 *.exe
 *.jar
 *.msi

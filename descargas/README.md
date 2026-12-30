@@ -1,26 +1,19 @@
-# Descargas — Binarios de Onclick
+# Descargas — Onclick (Multiplataforma)
 
-Los ejecutables e instaladores de **Onclick** se publican en **GitHub Releases** (no se almacenan dentro del historial Git ni dentro de la imagen Docker de Render).
+Los instaladores compilados se publican en **GitHub Releases** (fuera del árbol de código de Git y excluidos de la imagen de Render mediante `.dockerignore`).
 
-> **Releases del repositorio:** `https://github.com/jorgebaronmo-svg/Onclick/releases` *(o enlace al repositorio oficial del equipo)*
+| Plataforma | Archivo | Tamaño | Estado / Descarga |
+|---|---|---|---|
+| **Página Web (Online)** | Aplicación Laravel + Blade en Render | — | [https://onclick-0ffw.onrender.com](https://onclick-0ffw.onrender.com) |
+| **Android (Móvil)** | `app-release.apk` (firmada v2, HTTPS) | 13,33 MB | [Descargar en GitHub Releases `v1.0.0`](https://github.com/jorgebaronmo-svg/Onclick/releases/tag/v1.0.0) |
+| **Windows (Escritorio)** | `Onclick-Setup.exe` (asistente NSIS, HTTPS) | 16,26 MB | [GitHub Releases](https://github.com/jorgebaronmo-svg/Onclick/releases) *(subir junto a `v1.0.0` o en `v1.1.0`)* |
 
-| Plataforma | Archivo | Versión | Estado | Enlace de descarga |
-|---|---|---|---|---|
-| **Android (Móvil)** | `app-release.apk` (~13,33 MB, firmada, HTTPS Render) | `v1.0.0` | Publicar en Release `v1.0.0` | [Release v1.0.0](https://github.com/jorgebaronmo-svg/Onclick/releases/tag/v1.0.0) |
-| **Escritorio (Windows / JVM)** | `OnclickDesktop.exe` o `OnclickDesktop.jar` | — | Pendiente de integración | `[PENDIENTE]` |
+## Cómo verificar o ejecutar
 
-## Notas de instalación
-
-### Android (`app-release.apk`)
-1. Descarga el archivo `app-release.apk` desde GitHub Releases en tu teléfono Android (7.0 o superior).
-2. Ábrelo y acepta *"Instalar aplicaciones desconocidas"* si el sistema lo solicita.
-3. La app se conecta directamente en línea vía HTTPS a `https://onclick-0ffw.onrender.com/api/`.
-   - *Nota:* En el plan gratuito de Render, la primera petición tras inactividad puede tardar ~45 segundos mientras despierta el servicio.
-
-### Escritorio (`.exe` / `.jar`)
-- Pendiente de entrega e integración por el encargado del módulo `desktop/`.
-
-## ¿Por qué los binarios NO van en Git?
-- Mantienen el repositorio liviano y rápido al clonar.
-- Evitan que Render copie archivos innecesarios al contenedor Docker (`.dockerignore` ya excluye `*.apk`, `*.exe`, `*.jar` y `descargas/`).
-- Permiten versionado limpio (`v1.0.0`, `v1.1.0`, etc.) con notas de cambios en GitHub Releases.
+- **Android:** instala `app-release.apk` en un teléfono Android; se conecta directamente por HTTPS a `https://onclick-0ffw.onrender.com/api/`.
+- **Escritorio (Windows):** ejecuta `Onclick-Setup.exe` y sigue el asistente (*Siguiente → Siguiente → Instalar → Finalizar*). No requiere archivo `.env` ni credenciales de base de datos; se conecta por HTTPS a la misma API REST de Render.
+- **Código fuente:**
+  - Web (Laravel): raíz del repositorio (`app/`, `routes/`, `resources/`, `public/`).
+  - Móvil (Kotlin/Compose): carpeta [`mobile/`](../mobile/).
+  - Escritorio (Python/CustomTkinter): carpeta [`desktop/`](../desktop/).
+  - Documentación e IEEE: carpeta [`docs/`](../docs/).
