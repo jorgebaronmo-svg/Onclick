@@ -1,0 +1,77 @@
+{
+    "component": {
+        "id": "AaI03P3nkaaQaPVJpRqr",
+        "key": "jorgebaronmo-svg_Onclick",
+        "name": "Onclick",
+        "qualifier": "TRK",
+        "measures": [
+            {
+                "metric": "reliability_rating",
+                "value": "5.0",
+                "bestValue": false
+            },
+            {
+                "metric": "complexity",
+                "value": "3252"
+            },
+            {
+                "metric": "duplicated_lines_density",
+                "value": "0.9",
+                "bestValue": false
+            },
+            {
+                "metric": "code_smells",
+                "value": "9",
+                "bestValue": false
+            },
+            {
+                "metric": "security_rating",
+                "value": "4.0",
+                "bestValue": false
+            },
+            {
+                "metric": "comment_lines_density",
+                "value": "4.9",
+                "bestValue": false
+            },
+            {
+                "metric": "security_hotspots",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "sqale_index",
+                "value": "20",
+                "bestValue": false
+            },
+            {
+                "metric": "sqale_rating",
+                "value": "1.0",
+                "bestValue": true
+            },
+            {
+                "metric": "alert_status",
+                "value": "ERROR"
+            },
+            {
+                "metric": "bugs",
+                "value": "1891",
+                "bestValue": false
+            },
+            {
+                "metric": "cognitive_complexity",
+                "value": "1217",
+                "bestValue": false
+            },
+            {
+                "metric": "ncloc",
+                "value": "229963"
+            },
+            {
+                "metric": "vulnerabilities",
+                "value": "27",
+                "bestValue": false
+            }
+        ]
+    }
+}
